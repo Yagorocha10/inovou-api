@@ -23,13 +23,19 @@ public record ProdutoDetalheResponse(
         CategoriaResponse categoria,
         List<String> imagens,
         BigDecimal notaMedia,
-        long totalAvaliacoes) {
+        long totalAvaliacoes,
+        List<String> caracteristicas,
+        long totalVendidos) {
 
     public static ProdutoDetalheResponse de(Produto produto) {
         return de(produto, ResumoAvaliacoes.vazio());
     }
 
     public static ProdutoDetalheResponse de(Produto produto, ResumoAvaliacoes avaliacoes) {
+        return de(produto, avaliacoes, 0);
+    }
+
+    public static ProdutoDetalheResponse de(Produto produto, ResumoAvaliacoes avaliacoes, long totalVendidos) {
         ResumoAvaliacoes resumo = avaliacoes == null ? ResumoAvaliacoes.vazio() : avaliacoes;
         return new ProdutoDetalheResponse(
                 produto.getId(),
@@ -45,6 +51,8 @@ public record ProdutoDetalheResponse(
                 CategoriaResponse.de(produto.getCategoria()),
                 produto.getImagens().stream().map(ImagemProduto::url).toList(),
                 resumo.media(),
-                resumo.total());
+                resumo.total(),
+                produto.getCaracteristicas(),
+                Math.max(totalVendidos, 0));
     }
 }

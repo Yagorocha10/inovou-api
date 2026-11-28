@@ -94,4 +94,12 @@ class CatalogoServiceTest {
 
         verify(produtoRepository).buscarMaisVendidos(CatalogoService.LIMITE_MAXIMO_DESTAQUES);
     }
+
+    @Test
+    void deveContarQuantasUnidadesDoProdutoForamVendidas() {
+        when(produtoRepository.contarVendidos(4L)).thenReturn(12L);
+
+        assertThat(catalogoService.totalVendido(4L)).isEqualTo(12L);
+        assertThat(catalogoService.totalVendido(null)).isZero();
+    }
 }

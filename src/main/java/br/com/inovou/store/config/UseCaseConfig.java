@@ -5,6 +5,7 @@ import br.com.inovou.store.application.port.out.ArmazenamentoImagemPort;
 import br.com.inovou.store.application.port.out.AvaliacaoRepositoryPort;
 import br.com.inovou.store.application.port.out.CarrinhoRepositoryPort;
 import br.com.inovou.store.application.port.out.CategoriaRepositoryPort;
+import br.com.inovou.store.application.port.out.DepoimentoRepositoryPort;
 import br.com.inovou.store.application.port.out.EnderecoRepositoryPort;
 import br.com.inovou.store.application.port.out.PagamentoPort;
 import br.com.inovou.store.application.port.out.PedidoRepositoryPort;
@@ -18,6 +19,7 @@ import br.com.inovou.store.application.service.AvaliacaoService;
 import br.com.inovou.store.application.service.CarrinhoService;
 import br.com.inovou.store.application.service.CatalogoService;
 import br.com.inovou.store.application.service.CategoriaService;
+import br.com.inovou.store.application.service.DepoimentoService;
 import br.com.inovou.store.application.service.EnderecoService;
 import br.com.inovou.store.application.service.PainelAdminService;
 import br.com.inovou.store.application.service.PedidoAdminService;
@@ -97,6 +99,11 @@ public class UseCaseConfig {
                                       UsuarioRepositoryPort usuarioRepository, Clock relogio) {
         return new AvaliacaoService(avaliacaoRepository, produtoRepository, pedidoRepository, usuarioRepository,
                 relogio);
+    }
+
+    @Bean
+    DepoimentoService depoimentoService(DepoimentoRepositoryPort depoimentoRepository, Clock relogio) {
+        return new DepoimentoService(depoimentoRepository, relogio);
     }
 
     @Bean

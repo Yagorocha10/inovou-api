@@ -67,7 +67,8 @@ public class ProdutoController {
     @GetMapping("/{slug}")
     public ProdutoDetalheResponse detalhar(@PathVariable("slug") String slug) {
         Produto produto = detalharProduto.detalhar(slug);
-        return ProdutoDetalheResponse.de(produto, avaliacoesDe(List.of(produto)).get(produto.getId()));
+        return ProdutoDetalheResponse.de(produto, avaliacoesDe(List.of(produto)).get(produto.getId()),
+                detalharProduto.totalVendido(produto.getId()));
     }
 
     private List<ProdutoResumoResponse> resumos(List<Produto> produtos) {

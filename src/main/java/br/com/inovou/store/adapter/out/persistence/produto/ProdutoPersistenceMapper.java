@@ -4,6 +4,9 @@ import br.com.inovou.store.domain.produto.Categoria;
 import br.com.inovou.store.domain.produto.ImagemProduto;
 import br.com.inovou.store.domain.produto.Produto;
 
+import java.util.Arrays;
+import java.util.List;
+
 public final class ProdutoPersistenceMapper {
 
     private ProdutoPersistenceMapper() {
@@ -14,7 +17,7 @@ public final class ProdutoPersistenceMapper {
     }
 
     public static Produto paraDominio(ProdutoJpaEntity entidade) {
-        return new Produto(
+        Produto produto = new Produto(
                 entidade.getId(),
                 entidade.getNome(),
                 entidade.getSlug(),
@@ -27,5 +30,18 @@ public final class ProdutoPersistenceMapper {
                 entidade.getImagens().stream()
                         .map(imagem -> new ImagemProduto(imagem.getId(), imagem.getUrl(), imagem.getOrdem()))
                         .toList());
+        produto.definirCaracteristicas(separarCaracteristicas(entidade.getCaracteristicas()));
+        return produto;
+    }
+
+    public static String juntarCaracteristicas(List<String> caracteristicas) {
+        return caracteristicas == null ? "" : String.join("\n", caracteristicas);
+    }
+
+    static List<String> separarCaracteristicas(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return List.of();
+        }
+        return Arrays.stream(texto.split("\n")).filter(linha -> !linha.isBlank()).toList();
     }
 }

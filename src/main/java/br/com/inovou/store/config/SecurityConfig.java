@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint(respostaErro)
                         .accessDeniedHandler(respostaErro))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/produtos/**", "/api/categorias/**", "/api/avaliacoes/**", "/uploads/**")
+                        .requestMatchers(HttpMethod.GET, "/api/produtos/**", "/api/categorias/**", "/api/avaliacoes/**", "/api/depoimentos/**", "/uploads/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/cadastro", "/api/auth/login").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()

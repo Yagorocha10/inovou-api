@@ -35,6 +35,12 @@ public interface ProdutoJpaRepository extends JpaRepository<ProdutoJpaEntity, Lo
             """)
     List<Long> buscarIdsMaisVendidos(@Param("ignorado") StatusPedido ignorado, Pageable pageable);
 
+    @Query("""
+            select coalesce(sum(i.quantidade), 0L) from ItemPedidoJpaEntity i
+            where i.produtoId = :produtoId and i.pedido.status <> :ignorado
+            """)
+    long somarVendidos(@Param("produtoId") Long produtoId, @Param("ignorado") StatusPedido ignorado);
+
     Optional<ProdutoJpaEntity> findBySlugAndAtivoTrue(String slug);
 
     List<ProdutoJpaEntity> findByAtivoTrueAndEstoqueGreaterThan(int estoque, Pageable pageable);

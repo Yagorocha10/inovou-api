@@ -160,4 +160,44 @@ class AdminProdutoIntegracaoTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.mensagem").value("O preço anterior deve ser maior que o preço atual para aparecer como promoção"));
     }
+
+    @Test
+    void caracteristicasSaoSalvasEAparecemNoDetalhe() throws Exception {
+        String criado = criar("""
+                {"nome":"%s","descricao":"","preco":99.90,"estoque":3,"categoriaId":%d,"ativo":true,
+                 "caracteristicas":["  Bluetooth 5.3  ","","Bateria de 30h"]}"""
+                .formatted(nome, categoriaId))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.caracteristicas.length()").value(2))
+                .andExpect(jsonPath("$.caracteristicas[0]").value("Bluetooth 5.3"))
+                .andReturn().getResponse().getContentAsString();
+        int id = JsonPath.read(criado, "$.id");
+        String slug = JsonPath.read(criado, "$.slug");
+
+        mockMvc.perform(get("/api/produtos/" + slug))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.caracteristicas[1]").value("Bateria de 30h"))
+                .andExpect(jsonPath("$.totalVendidos").value(0));
+
+        mockMvc.perform(put("/api/admin/produtos/" + id).header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON).content(corpo(nome, "99.90", 3)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.caracteristicas.length()").value(2));
+
+        mockMvc.perform(put("/api/admin/produtos/" + id).header("Authorization", admin)
+                        .contentType(MediaType.APPLICATION_JSON).content("""
+                                {"nome":"%s","descricao":"","preco":99.90,"estoque":3,"categoriaId":%d,"ativo":true,
+                                 "caracteristicas":[]}""".formatted(nome, categoriaId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.caracteristicas.length()").value(0));
+    }
+
+    @Test
+    void maisDeSeisCaracteristicasSaoRecusadas() throws Exception {
+        criar("""
+                {"nome":"%s","descricao":"","preco":99.90,"estoque":3,"categoriaId":%d,"ativo":true,
+                 "caracteristicas":["1","2","3","4","5","6","7"]}"""
+                .formatted(nome, categoriaId))
+                .andExpect(status().isBadRequest());
+    }
 }

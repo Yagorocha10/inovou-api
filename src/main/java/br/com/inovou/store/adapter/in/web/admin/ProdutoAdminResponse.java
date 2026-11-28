@@ -9,7 +9,7 @@ import java.util.List;
 
 public record ProdutoAdminResponse(Long id, String nome, String slug, String descricao, BigDecimal preco,
                                    BigDecimal precoAnterior, int estoque, boolean ativo, CategoriaResponse categoria,
-                                   List<ImagemAdminResponse> imagens) {
+                                   List<ImagemAdminResponse> imagens, List<String> caracteristicas) {
 
     public record ImagemAdminResponse(Long id, String url, int ordem) {
 
@@ -23,6 +23,7 @@ public record ProdutoAdminResponse(Long id, String nome, String slug, String des
                 produto.getDescricao(), produto.getPreco(), produto.getPrecoAnterior(), produto.getEstoque(),
                 produto.isAtivo(),
                 CategoriaResponse.de(produto.getCategoria()),
-                produto.getImagens().stream().map(ImagemAdminResponse::de).toList());
+                produto.getImagens().stream().map(ImagemAdminResponse::de).toList(),
+                produto.getCaracteristicas());
     }
 }

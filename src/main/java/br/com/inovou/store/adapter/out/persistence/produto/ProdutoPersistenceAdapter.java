@@ -126,12 +126,18 @@ public class ProdutoPersistenceAdapter implements ProdutoRepositoryPort {
         entidade.setPreco(produto.getPreco());
         entidade.setPrecoAnterior(produto.getPrecoAnterior());
         entidade.setEstoque(produto.getEstoque());
+        entidade.setCaracteristicas(ProdutoPersistenceMapper.juntarCaracteristicas(produto.getCaracteristicas()));
         entidade.setAtivo(produto.isAtivo());
         entidade.setCategoria(categoriaJpaRepository.getReferenceById(produto.getCategoria().id()));
         sincronizarImagens(entidade, produto.getImagens());
         ProdutoJpaEntity salva = produtoJpaRepository.saveAndFlush(entidade);
         salva.getImagens().sort(Comparator.comparingInt(ImagemProdutoJpaEntity::getOrdem));
         return ProdutoPersistenceMapper.paraDominio(salva);
+    }
+
+    @Override
+    public long contarVendidos(Long produtoId) {
+        return produtoJpaRepository.somarVendidos(produtoId, StatusPedido.CANCELADO);
     }
 
     @Override

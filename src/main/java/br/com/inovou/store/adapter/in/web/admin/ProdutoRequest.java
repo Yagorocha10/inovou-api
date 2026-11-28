@@ -9,6 +9,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public record ProdutoRequest(
         @NotBlank(message = "Informe o nome do produto")
@@ -28,9 +29,11 @@ public record ProdutoRequest(
         Integer estoque,
         @NotNull(message = "Escolha uma categoria")
         Long categoriaId,
-        boolean ativo) {
+        boolean ativo,
+        @Size(max = 6, message = "Cadastre no máximo 6 características")
+        List<@Size(max = 60, message = "Cada característica pode ter no máximo 60 caracteres") String> caracteristicas) {
 
     DadosProduto paraDados() {
-        return new DadosProduto(nome, descricao, preco, precoAnterior, estoque, categoriaId, ativo);
+        return new DadosProduto(nome, descricao, preco, precoAnterior, estoque, categoriaId, ativo, caracteristicas);
     }
 }

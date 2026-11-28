@@ -20,6 +20,8 @@ public class Produto {
     public static final int TAMANHO_MAXIMO_NOME = 150;
     public static final int TAMANHO_MAXIMO_DESCRICAO = 2000;
     public static final int LIMITE_IMAGENS = 8;
+    public static final int LIMITE_CARACTERISTICAS = 6;
+    public static final int TAMANHO_MAXIMO_CARACTERISTICA = 60;
 
     private final Long id;
     private String nome;
@@ -31,6 +33,7 @@ public class Produto {
     private boolean ativo;
     private Categoria categoria;
     private final List<ImagemProduto> imagens;
+    private List<String> caracteristicas = List.of();
 
     public Produto(Long id, String nome, String slug, String descricao, BigDecimal preco,
                    int estoque, boolean ativo, Categoria categoria, List<ImagemProduto> imagens) {
@@ -126,6 +129,27 @@ public class Produto {
         ativo = ativoAgora;
     }
 
+    public void definirCaracteristicas(List<String> novasCaracteristicas) {
+        List<String> limpas = novasCaracteristicas == null ? List.of() : novasCaracteristicas.stream()
+                .filter(caracteristica -> caracteristica != null && !caracteristica.isBlank())
+                .map(String::strip)
+                .toList();
+        if (limpas.size() > LIMITE_CARACTERISTICAS) {
+            throw new DomainException("Cada produto pode ter no máximo %d características"
+                    .formatted(LIMITE_CARACTERISTICAS));
+        }
+        for (String caracteristica : limpas) {
+            if (caracteristica.length() > TAMANHO_MAXIMO_CARACTERISTICA) {
+                throw new DomainException("Cada característica pode ter no máximo %d caracteres"
+                        .formatted(TAMANHO_MAXIMO_CARACTERISTICA));
+            }
+            if (caracteristica.contains("\n") || caracteristica.contains("\r")) {
+                throw new DomainException("Escreva cada característica em uma linha só");
+            }
+        }
+        caracteristicas = List.copyOf(limpas);
+    }
+
     public void definirEstoque(int novoEstoque) {
         estoque = validarEstoque(novoEstoque);
     }
@@ -219,6 +243,10 @@ public class Produto {
 
     public List<ImagemProduto> getImagens() {
         return List.copyOf(imagens);
+    }
+
+    public List<String> getCaracteristicas() {
+        return caracteristicas;
     }
 
     private static String validarNome(String nome) {

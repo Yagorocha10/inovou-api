@@ -85,12 +85,15 @@ class ProdutoControllerTest {
     @Test
     void deveDetalharProdutoPeloSlug() throws Exception {
         when(detalharProduto.detalhar("controle-ps4-sem-fio-bluetooth")).thenReturn(controle);
+        when(detalharProduto.totalVendido(controle.getId())).thenReturn(7L);
 
         mockMvc.perform(get("/api/produtos/controle-ps4-sem-fio-bluetooth"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nome").value("Controle PS4 sem fio Bluetooth"))
                 .andExpect(jsonPath("$.estoque").value(3))
-                .andExpect(jsonPath("$.imagens[0]").value("/uploads/controle.jpg"));
+                .andExpect(jsonPath("$.imagens[0]").value("/uploads/controle.jpg"))
+                .andExpect(jsonPath("$.totalVendidos").value(7))
+                .andExpect(jsonPath("$.caracteristicas").isArray());
     }
 
     @Test

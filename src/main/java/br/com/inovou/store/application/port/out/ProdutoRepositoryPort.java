@@ -21,6 +21,8 @@ public interface ProdutoRepositoryPort {
 
     List<Produto> buscarMaisVendidos(int limite);
 
+    long contarVendidos(Long produtoId);
+
     boolean baixarEstoque(Long produtoId, int quantidade);
 
     void reporEstoque(Long produtoId, int quantidade);

@@ -34,6 +34,11 @@ public class CatalogoService implements BuscarProdutosUseCase, DetalharProdutoUs
     }
 
     @Override
+    public long totalVendido(Long produtoId) {
+        return produtoId == null ? 0 : produtoRepository.contarVendidos(produtoId);
+    }
+
+    @Override
     public List<Produto> listarDestaques(int limite) {
         int limiteValido = Math.clamp(limite, 1, LIMITE_MAXIMO_DESTAQUES);
         return produtoRepository.buscarDisponiveisMaisRecentes(limiteValido);

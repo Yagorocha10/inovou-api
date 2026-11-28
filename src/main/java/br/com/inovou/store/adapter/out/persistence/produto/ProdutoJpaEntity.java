@@ -57,6 +57,9 @@ public class ProdutoJpaEntity {
     @Column(nullable = false)
     private int estoque;
 
+    @Column(nullable = false, length = 1000)
+    private String caracteristicas = "";
+
     @Column(nullable = false)
     private boolean ativo;
 

@@ -47,6 +47,7 @@ public class ProdutoAdminService implements GerenciarProdutosUseCase, GerenciarI
         Categoria categoria = categoria(dados.categoriaId());
         Produto produto = new Produto(null, dados.nome(), null, dados.descricao(), dados.preco(),
                 dados.precoAnterior(), dados.estoque(), dados.ativo(), categoria, List.of());
+        produto.definirCaracteristicas(dados.caracteristicas());
         garantirNomeUnico(produto.getNome(), null);
         return produtoRepository.salvar(produto);
     }
@@ -57,6 +58,9 @@ public class ProdutoAdminService implements GerenciarProdutosUseCase, GerenciarI
         Categoria categoria = categoria(dados.categoriaId());
         produto.atualizar(dados.nome(), dados.descricao(), dados.preco(), dados.precoAnterior(), dados.estoque(),
                 categoria, dados.ativo());
+        if (dados.caracteristicas() != null) {
+            produto.definirCaracteristicas(dados.caracteristicas());
+        }
         garantirNomeUnico(produto.getNome(), id);
         return produtoRepository.salvar(produto);
     }
